@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en" class="text-base"> <!-- Set base font size on html for rem unit scaling -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3173F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E4BD0" media="(prefers-color-scheme: dark)">
+  <title>Network Cabinet Design Tool</title>
+  <link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' fill='%233B82F6'/%3E%3Csvg x='4' y='4' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='1' ry='1' /%3E%3Cline x1='5' y1='7' x2='19' y2='7' /%3E%3Cline x1='5' y1='12' x2='19' y2='12' /%3E%3Cline x1='5' y1='17' x2='19' y2='17' /%3E%3Cline x1='9' y1='5' x2='9' y2='5.01' /%3E%3Cline x1='15' y1='5' x2='15' y2='5.01' /%3E%3C/svg%3E%3C/svg%3E">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y40HS2466W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-Y40HS2466W');
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class', // Ensures class-based dark mode is active
+      theme: {
+        extend: {
+          colors: {
+            'primary-blue-light': '#3B82F6',
+            'primary-blue-dark-header': '#1E4ED8', // For dark mode toolbar
+            'primary-blue-dark-focus': '#2563EB', // For dark mode focus rings
+          },
+          transitionProperty: { // Add height to transition properties
+            'height': 'height',
+          },
+          boxShadow: { // Custom shadow for top only
+            'top-md': '0 -4px 6px -1px rgba(0, 0, 0, 0.1), 0 -2px 4px -2px rgba(0, 0, 0, 0.1)',
+            'top-lg': '0 -10px 15px -3px rgba(0, 0, 0, 0.1), 0 -4px 6px -4px rgba(0, 0, 0, 0.1)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for webkit browsers */
+    ::-webkit-scrollbar {
+      width: 8px; /* Width of the vertical scrollbar */
+      height: 8px; /* Height of the horizontal scrollbar */
+    }
+    /* Light mode scrollbar */
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0; /* slate-200 */
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8; /* slate-400 */
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b; /* slate-500 */
+    }
+
+    /* Dark mode scrollbar */
+    html.dark ::-webkit-scrollbar-track {
+      background: #1e293b; /* slate-800 */
+      border-radius: 4px;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #475569; /* slate-600 updated for better contrast */
+      border-radius: 4px;
+    }
+    html.dark ::-webkit-scrollbar-thumb:hover {
+      background: #64748b; /* slate-500 updated for better contrast */
+    }
+    
+    /* Firefox scrollbar styling */
+    html {
+      scrollbar-width: thin; /* "auto" or "thin" */
+      scrollbar-color: #94a3b8 #e2e8f0; /* thumb track */
+    }
+    html.dark {
+      scrollbar-color: #475569 #1e293b; /* thumb track for dark mode */
+    }
+
+
+    html, body, #root {
+      height: 100%; /* Ensure full height for flex layouts */
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', sans-serif; 
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    #racks-container {
+      /* This ensures the ConnectionOverlay can correctly calculate positions relative to this scrollable container */
+      position: relative;
+    }
+
+    /* Save Icon Pulse Animation */
+    @keyframes pulse-save-icon {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+        /* Color will revert to original button text color */
+      }
+      50% {
+        transform: scale(1.15);
+        opacity: 0.8;
+        color: #f59e0b; /* amber-500 for a goldy-yellow */
+      }
+    }
+    .save-icon-pulse { /* Apply animation to the button itself */
+      animation: pulse-save-icon 1.8s infinite ease-in-out;
+    }
+    .transition-height {
+      transition-property: height;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 300ms;
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.1.0",
+    "react/": "https://esm.sh/react@^19.1.0/",
+    "react-dnd": "https://esm.sh/react-dnd@^16.0.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.0/",
+    "react-dnd-html5-backend": "https://esm.sh/react-dnd-html5-backend@^16.0.1",
+    "uuid": "https://esm.sh/uuid@^11.1.0",
+    "jspdf": "https://esm.sh/jspdf@^3.0.1",
+    "html2canvas": "https://esm.sh/html2canvas@^1.4.1"
+  }
+}
+</script>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
